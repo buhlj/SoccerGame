@@ -15,8 +15,8 @@ namespace SoccerGame.Core
         const string ResourcePath = "Localization/strings";
         const string PrefKey = "language";
 
-        static readonly Dictionary<string, Dictionary<string, string>> tables = new();
-        static readonly List<string> languages = new();
+        static readonly Dictionary<string, Dictionary<string, string>> tables = new Dictionary<string, Dictionary<string, string>>();
+        static readonly List<string> languages = new List<string>();
         static string current;
 
         public static event Action LanguageChanged;

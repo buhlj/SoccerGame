@@ -12,7 +12,9 @@ Design og user stories: se design-dokumentet i projektet på claude.ai.
 - **Red:** tryk på "Prøv som keeper". Swipe eller tryk der, hvor du tror, bolden går hen.
 - Dansk og engelsk (knappen øverst til venstre). Alle tekster ligger i `Assets/_Game/Resources/Localization/strings.csv`. Et nyt sprog er bare en ny kolonne.
 
-Grafikken er Unitys gratis standardfigurer (kasser, kugler, kapsler). De kan senere udskiftes med rigtige 3D-modeller uden at ændre spillogikken.
+**Stadion og bane (gratis, lavet i kode):** hel bane med alle linjer og hjørneflag, mål med net der bugter sig ved mål, fire tribuner med ca. 4.000 tilskuere der hopper, når der bliver scoret, reklamebander, lysmaster, himmel, dis og efterbehandling (glød, farver, vignet).
+
+Alt er bygget af simple figurer, når spillet starter. De enkelte dele kan senere skiftes ud med rigtige 3D-modeller (fx en købt stadion-pakke) uden at ændre spillogikken.
 
 ## Opsætning (første gang)
 
@@ -67,6 +69,7 @@ Alternativ uden kabel: tryk **Build**, gem `.apk`-filen, kopier den til enheden 
 Assets/_Game/
   Scripts/Core/       Sprog (Loc) og input (mus og touch)
   Scripts/Gameplay/   Bold-fysik, swipe-skud, keeper, bane, prototypens spil-flow
+  Scripts/Visuals/    Bane, mål og net, stadion og publikum, lys og efterbehandling
   Scripts/UI/         Skærmtekster og knapper
   Scripts/Editor/     Menuen "SoccerGame" i Unity
   Resources/Localization/strings.csv   Alle tekster (key, da, en, ...)

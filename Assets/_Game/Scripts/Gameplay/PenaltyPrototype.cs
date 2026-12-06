@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using SoccerGame.Core;
 using SoccerGame.UI;
+using SoccerGame.Visuals;
 using UnityEngine;
 
 namespace SoccerGame.Gameplay
@@ -27,6 +28,8 @@ namespace SoccerGame.Gameplay
         Transform shooter;
         Transform aimMarker;
         TrailRenderer trail;
+        GoalNet net;
+        Crowd crowd;
         PrototypeHud hud;
 
         Mode mode = Mode.Shoot;
@@ -53,12 +56,18 @@ namespace SoccerGame.Gameplay
             shooter = world.Shooter;
             aimMarker = world.AimMarker;
             trail = ball.GetComponent<TrailRenderer>();
+            net = world.Net;
+            crowd = world.Crowd;
 
             ball.KeeperCheck = pos => keeper.CanReach(pos);
             ball.Saved += _ => OnOutcome(mode == Mode.Shoot ? Outcome.KeeperSaved : Outcome.PlayerSaved);
             ball.HitWoodwork += () => OnOutcome(Outcome.Woodwork);
             ball.CrossedGoalLine += pos =>
-                OnOutcome(Pitch.IsInsideGoal(pos, BallFlight.Radius) ? Outcome.Goal : Outcome.Wide);
+            {
+                bool goal = Pitch.IsInsideGoal(pos, BallFlight.Radius);
+                if (goal) net.Hit(pos);
+                OnOutcome(goal ? Outcome.Goal : Outcome.Wide);
+            };
 
             hud = PrototypeHud.Create();
             hud.ModeClicked += ToggleMode;
@@ -85,16 +94,7 @@ namespace SoccerGame.Gameplay
             }
             cam.fieldOfView = 55f;
             cam.nearClipPlane = 0.05f;
-            cam.clearFlags = CameraClearFlags.SolidColor;
-            cam.backgroundColor = new Color(0.55f, 0.75f, 0.95f);
-
-            if (FindAnyObjectByType<Light>() == null)
-            {
-                var light = new GameObject("Sun").AddComponent<Light>();
-                light.type = LightType.Directional;
-                light.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
-                light.shadows = LightShadows.Soft;
-            }
+            Atmosphere.Setup(cam);
         }
 
         // ---------- Runder ----------
@@ -295,7 +295,7 @@ namespace SoccerGame.Gameplay
             {
                 switch (outcome)
                 {
-                    case Outcome.Goal: key = "result_goal"; color = GoodColor; goals++; SlowMotion(); break;
+                    case Outcome.Goal: key = "result_goal"; color = GoodColor; goals++; SlowMotion(); crowd.Cheer(); break;
                     case Outcome.KeeperSaved: key = "result_saved"; color = BadColor; break;
                     case Outcome.Woodwork: key = "result_post"; color = NeutralColor; break;
                     default: key = "result_miss"; color = NeutralColor; break;
@@ -305,8 +305,8 @@ namespace SoccerGame.Gameplay
             {
                 switch (outcome)
                 {
-                    case Outcome.PlayerSaved: key = "result_you_saved"; color = GoodColor; saves++; SlowMotion(); break;
-                    case Outcome.Goal: key = "result_conceded"; color = BadColor; break;
+                    case Outcome.PlayerSaved: key = "result_you_saved"; color = GoodColor; saves++; SlowMotion(); crowd.Cheer(); break;
+                    case Outcome.Goal: key = "result_conceded"; color = BadColor; crowd.Cheer(1.5f); break;
                     case Outcome.Woodwork: key = "result_post"; color = NeutralColor; break;
                     default: key = "result_shot_wide"; color = NeutralColor; break;
                 }
