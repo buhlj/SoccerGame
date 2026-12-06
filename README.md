@@ -34,7 +34,7 @@ git lfs install
 2. Åbn en terminal i projektmappen (fx `Dokumenter/SoccerGame`) og kør:
 ```
 git init
-git remote add origin https://github.com/buhlj/soccergame.git
+git remote add origin https://github.com/buhlj/SoccerGame.git
 git fetch origin
 git checkout -f -B claude/project-thread-6nrlla origin/claude/project-thread-6nrlla
 ```
