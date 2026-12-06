@@ -1,0 +1,16 @@
+key,da,en
+language_name,Dansk,English
+title,Fodbold-prototype,Football prototype
+btn_to_keeper,Prøv som keeper,Try as goalkeeper
+btn_to_shooter,Prøv som skytte,Try as shooter
+hint_shoot,"Swipe fra bolden mod målet. Swipe hurtigt for kraft, og lav en bue for skru.","Swipe from the ball toward the goal. Swipe fast for power, and curve your swipe to bend the ball."
+hint_save,"Swipe eller tryk der, hvor du tror, bolden går hen.","Swipe or tap where you think the ball is going."
+result_goal,MÅL!,GOAL!
+result_saved,Keeperen reddede!,The keeper saved it!
+result_miss,Forbi!,Wide!
+result_post,Stolpen!,Off the woodwork!
+result_you_saved,Flot redning!,Great save!
+result_conceded,Mål imod,Goal conceded
+result_shot_wide,Skuddet gik forbi,The shot went wide
+score_shoot,"Mål: {0} af {1} skud","Goals: {0} of {1} shots"
+score_save,"Redninger: {0} af {1} skud","Saves: {0} of {1} shots"
