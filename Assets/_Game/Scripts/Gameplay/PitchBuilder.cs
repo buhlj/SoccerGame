@@ -68,6 +68,25 @@ namespace SoccerGame.Gameplay
             return new Result { Ball = ball, Keeper = keeper, Shooter = shooter, AimMarker = aim, Net = net, Crowd = crowd };
         }
 
+        /// <summary>En simpel spillerfigur (kapsel), der står på græsset. Bruges til med- og modspillere i kampene.</summary>
+        public static Transform MakeFigure(string name, Transform parent, Color color)
+        {
+            var t = Make(PrimitiveType.Capsule, name, parent, color);
+            t.localScale = new Vector3(0.5f, 0.9f, 0.4f);
+            t.position = new Vector3(0f, 0.9f, 0f);
+            t.gameObject.SetActive(false);
+            return t;
+        }
+
+        /// <summary>En flad ring på græsset, fx under din egen spiller.</summary>
+        public static Transform MakeRing(string name, Transform parent, Color color, float diameter)
+        {
+            var t = Make(PrimitiveType.Cylinder, name, parent, color);
+            t.localScale = new Vector3(diameter, 0.01f, diameter);
+            t.gameObject.SetActive(false);
+            return t;
+        }
+
         static Transform Make(PrimitiveType type, string name, Transform parent, Color color)
         {
             var go = GameObject.CreatePrimitive(type);

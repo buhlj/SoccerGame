@@ -1,5 +1,6 @@
 using System.IO;
 using SoccerGame.Gameplay;
+using SoccerGame.Match;
 using UnityEditor;
 using UnityEditor.Build;
 using UnityEditor.SceneManagement;
@@ -13,6 +14,7 @@ namespace SoccerGame.EditorTools
     public static class SoccerGameSetup
     {
         const string ScenePath = "Assets/_Game/Scenes/Prototype.unity";
+        const string MatchScenePath = "Assets/_Game/Scenes/Match.unity";
 
         [MenuItem("SoccerGame/1. Indstil projektet til Android")]
         public static void ConfigureAndroid()
@@ -36,23 +38,36 @@ namespace SoccerGame.EditorTools
         [MenuItem("SoccerGame/2. Opret prototype-scene")]
         public static void CreatePrototypeScene()
         {
-            if (File.Exists(ScenePath) &&
-                !EditorUtility.DisplayDialog("SoccerGame", "Scenen findes allerede. Vil du lave den om?", "Ja", "Nej"))
-                return;
+            if (CreateScene<PenaltyPrototype>(ScenePath, "PenaltyPrototype"))
+                EditorUtility.DisplayDialog("SoccerGame", "Prototype-scenen er oprettet. Tryk på Play for at prøve den.", "OK");
+        }
 
-            Directory.CreateDirectory(Path.GetDirectoryName(ScenePath));
+        [MenuItem("SoccerGame/3. Opret kamp-scene")]
+        public static void CreateMatchScene()
+        {
+            if (CreateScene<MatchSession>(MatchScenePath, "MatchSession"))
+                EditorUtility.DisplayDialog("SoccerGame", "Kamp-scenen er oprettet. Tryk på Play, og vælg en position.", "OK");
+        }
+
+        /// <summary>Laver en scene med ét objekt, der har komponenten T, og lægger den først i build-listen.</summary>
+        static bool CreateScene<T>(string path, string objectName) where T : Component
+        {
+            if (File.Exists(path) &&
+                !EditorUtility.DisplayDialog("SoccerGame", "Scenen findes allerede. Vil du lave den om?", "Ja", "Nej"))
+                return false;
+
+            Directory.CreateDirectory(Path.GetDirectoryName(path));
             var scene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
-            new GameObject("PenaltyPrototype").AddComponent<PenaltyPrototype>();
-            EditorSceneManager.SaveScene(scene, ScenePath);
+            new GameObject(objectName).AddComponent<T>();
+            EditorSceneManager.SaveScene(scene, path);
             AssetDatabase.Refresh();
 
             // Læg scenen først i build-listen, så den starter på telefonen.
-            var scenes = new System.Collections.Generic.List<EditorBuildSettingsScene> { new EditorBuildSettingsScene(ScenePath, true) };
+            var scenes = new System.Collections.Generic.List<EditorBuildSettingsScene> { new EditorBuildSettingsScene(path, true) };
             foreach (var s in EditorBuildSettings.scenes)
-                if (s.path != ScenePath) scenes.Add(new EditorBuildSettingsScene(s.path, false));
+                if (s.path != path) scenes.Add(new EditorBuildSettingsScene(s.path, false));
             EditorBuildSettings.scenes = scenes.ToArray();
-
-            EditorUtility.DisplayDialog("SoccerGame", "Prototype-scenen er oprettet. Tryk på Play for at prøve den.", "OK");
+            return true;
         }
     }
 }

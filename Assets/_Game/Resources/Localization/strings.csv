@@ -14,3 +14,41 @@ result_conceded,Mål imod,Goal conceded
 result_shot_wide,Skuddet gik forbi,The shot went wide
 score_shoot,"Mål: {0} af {1} skud","Goals: {0} of {1} shots"
 score_save,"Redninger: {0} af {1} skud","Saves: {0} of {1} shots"
+match_title,Kamp,Match
+team_us,Dit hold,Your team
+pick_title,Hvilken position spiller du?,What position do you play?
+pick_body,"Kampen består af de vigtigste øjeblikke, og de passer til din position.","The match is made of its key moments, and they suit your position."
+pos_forward,Angriber,Forward
+pos_midfielder,Midtbane,Midfielder
+pos_defender,Forsvar,Defender
+pos_goalkeeper,Målmand,Goalkeeper
+coming_soon,(kommer snart),(coming soon)
+card_minute,{0}. minut,Minute {0}
+btn_play,Spil!,Play!
+btn_new_match,Ny kamp,New match
+btn_change_position,Skift position,Change position
+intro_attack,"Du har bolden lige uden for feltet. Spil dig fri, og skyd!","You have the ball just outside the box. Get free and shoot!"
+intro_buildup,"Du har bolden på midtbanen. Find dine medspillere, og spil jer frem mod målet.","You have the ball in midfield. Find your teammates and work it toward goal."
+intro_save,"En angriber er brudt igennem og løber mod dit mål. Red skuddet!","A striker has broken through and is running at your goal. Save the shot!"
+intro_tackle,"En angriber kommer med fart mod dit felt. Stop ham!","A striker is charging at your box. Stop him!"
+off_ours,Imens har dit hold scoret!,Meanwhile your team has scored!
+off_theirs,Imens har {0} scoret.,Meanwhile {0} have scored.
+off_both,Imens har begge hold scoret.,Meanwhile both teams have scored.
+sit_behind,I er bagud!,You are behind!
+sit_level_late,"Det står lige, og der er ikke lang tid tilbage!","It's level, and there isn't long left!"
+sit_ahead_late,I fører. Hold fast!,You are ahead. Hold on!
+hint_attack,"Tryk for at løbe. Swipe mod en medspiller for at aflevere, eller mod målet for at skyde.","Tap to run. Swipe at a teammate to pass, or at the goal to shoot."
+hint_buildup,"Tryk for at løbe. Swipe mod en medspiller for at aflevere, eller ud foran ham for en stikning.","Tap to run. Swipe at a teammate to pass, or into space ahead of him for a through ball."
+clock_left,{0} sek.,{0} s
+result_tackled,Tacklet!,Tackled!
+result_intercepted,Opsnappet!,Intercepted!
+result_lost,Bolden er tabt,Ball lost
+result_out,Bolden gik ud,Out of play
+result_time,Chancen forsvandt,The chance is gone
+result_assist,MÅL! Flot oplæg!,GOAL! Great assist!
+ft_title,Slutfløjt!,Full time!
+ft_win,Sejr,Win
+ft_draw,Uafgjort,Draw
+ft_loss,Nederlag,Defeat
+ft_body,"{0}: {1} - {2} mod {3}","{0}: {1} - {2} against {3}"
+ft_rating,"Din karakter: {0}   ({1} af {2} højdepunkter lykkedes)","Your rating: {0}   ({1} of {2} moments succeeded)"

@@ -16,6 +16,14 @@ Design og user stories: se design-dokumentet i projektet på claude.ai.
 
 Alt er bygget af simple figurer, når spillet starter. De enkelte dele kan senere skiftes ud med rigtige 3D-modeller (fx en købt stadion-pakke) uden at ændre spillogikken.
 
+**Trin 3: kampe som højdepunkter.** Man vælger sin spillers position, og en kamp består så af fire afgørende øjeblikke, der passer til positionen. Resten af kampen spilles "uden for skærmen", og til sidst får man en karakter fra 1 til 10.
+
+- **Angriber:** bolden lige uden for feltet. Tryk på banen for at løbe med bolden. Swipe mod en medspiller for at aflevere (han spiller den tilbage, eller skyder selv, hvis han er fri i feltet). Swipe mod målet for at skyde. Forsvarerne presser og tager bolden, hvis de når helt hen til dig, så du skal vælge i tide.
+- **Midtbane:** starter dybere og skal spille sig frem med afleveringer og stikninger (swipe ud foran en medspiller). Halvdelen af højdepunkterne er chancer som angriberens.
+- **Målmand:** en angriber bryder igennem og skyder fra en vinkel. Tryk eller swipe der, hvor du tror, bolden går hen.
+- **Forsvar:** kommer snart (tacklinger med gule og røde kort).
+- Modstanderne har opfundne navne. Rigtige klubber, ligaer og logoer er varemærker, så spillet bruger kun fiktive.
+
 ## Opsætning (første gang)
 
 ### 1. Installer Unity
@@ -56,6 +64,12 @@ git push -u origin claude/project-thread-6nrlla
 
 Tallene for hvordan skud og redninger føles (kraft, skru, keeperens fart osv.) kan justeres live: vælg `PenaltyPrototype` i Hierarchy, mens spillet kører, og ret under **Tuning** i Inspector. Skriv de gode værdier ned, for ændringer i Play-tilstand nulstilles, når man stopper.
 
+### 4b. Prøv kampene
+1. Menuen **SoccerGame > 3. Opret kamp-scene**.
+2. Tryk **Play**, vælg en position og tryk **Spil!** ved hvert højdepunkt.
+
+Tallene for løb, afleveringer og forsvarere kan justeres live: vælg `MatchSession` i Hierarchy og ret under **Attack Tuning**.
+
 ### 5. Prøv på telefon eller tablet
 1. På enheden: **Indstillinger > Om telefonen**, tryk 7 gange på **Buildnummer** for at slå udviklerindstillinger til. Slå derefter **USB-fejlfinding** til under **Udviklerindstillinger**.
 2. Sæt enheden i computeren med USB og tillad fejlfinding på skærmen.
@@ -69,6 +83,7 @@ Alternativ uden kabel: tryk **Build**, gem `.apk`-filen, kopier den til enheden 
 Assets/_Game/
   Scripts/Core/       Sprog (Loc) og input (mus og touch)
   Scripts/Gameplay/   Bold-fysik, swipe-skud, keeper, bane, prototypens spil-flow
+  Scripts/Match/      Kampen: positioner, kampplan, højdepunkter (angreb, opbygning, redning)
   Scripts/Visuals/    Bane, mål og net, stadion og publikum, lys og efterbehandling
   Scripts/UI/         Skærmtekster og knapper
   Scripts/Editor/     Menuen "SoccerGame" i Unity
