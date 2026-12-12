@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using SoccerGame.Career;
 using SoccerGame.Gameplay;
 using SoccerGame.Visuals;
 using UnityEngine;
@@ -131,12 +132,22 @@ namespace SoccerGame.Match
         public Vector3 Velocity { get; private set; }
         public Vector3 Facing = Vector3.forward;
 
-        public Runner(Transform t) { T = t; }
+        // Rigtige spillerfigurer står med fødderne i y = 0 og får løbebevægelser. Gamle kapsler står i y = 0,9.
+        readonly PlayerFigure figure;
+        readonly float baseY;
+        float runPhase;
+
+        public Runner(Transform t)
+        {
+            T = t;
+            figure = t.GetComponent<PlayerFigure>();
+            baseY = figure != null ? 0f : 0.9f;
+        }
 
         public Vector3 Pos
         {
             get { var p = T.position; return new Vector3(p.x, 0f, p.z); }
-            set { T.position = new Vector3(value.x, 0.9f, value.z); }
+            set { T.position = new Vector3(value.x, baseY, value.z); }
         }
 
         public void Place(Vector3 p)
@@ -152,13 +163,27 @@ namespace SoccerGame.Match
             Vector3 d = Target - Pos;
             d.y = 0f;
             float dist = d.magnitude;
-            if (dist < 0.05f || dt <= 0f) { Velocity = Vector3.zero; return; }
+            if (dist < 0.05f || dt <= 0f) { Velocity = Vector3.zero; Animate(0f, dt); return; }
             Vector3 dir = d / dist;
             float s = Mathf.Min(Speed * dt, dist);
             Pos += dir * s;
             Velocity = dir * (s / dt);
             Facing = dir;
             T.rotation = Quaternion.LookRotation(dir);
+            Animate(Velocity.magnitude, dt);
+        }
+
+        /// <summary>Simpelt løb: benene og armene svinger i takt med farten, og kroppen hopper lidt.</summary>
+        void Animate(float speed, float dt)
+        {
+            if (figure == null || figure.Hips == null) return;
+            if (speed < 0.2f) { figure.ResetPose(); runPhase = 0f; return; }
+            float k = Mathf.Clamp01(speed / 6f);
+            runPhase += dt * (5f + speed * 1.3f);
+            float swing = Mathf.Sin(runPhase) * 42f * k;
+            figure.SetLegs(swing, -swing);
+            figure.SetArms(-swing * 0.9f, 10f, swing * 0.9f, 10f);
+            figure.SetBody(new Vector3(0f, Mathf.Abs(Mathf.Sin(runPhase)) * 0.06f * k, 0f), new Vector3(12f * k, 0f, 0f));
         }
     }
 }

@@ -22,6 +22,7 @@ Alt er bygget af simple figurer, når spillet starter. De enkelte dele kan sener
 - **Midtbane:** starter dybere og skal spille sig frem med afleveringer og stikninger (swipe ud foran en medspiller). Halvdelen af højdepunkterne er chancer som angriberens.
 - **Målmand:** en angriber bryder igennem og skyder fra en vinkel. Tryk eller swipe der, hvor du tror, bolden går hen.
 - **Forsvar:** kommer snart (tacklinger med gule og røde kort).
+- Spillerne i kampene er de samme figurer som i introen: du ligner den spiller, du har lavet, medspillerne har din trøje, og modstanderne en anden. Alle løber med arme og ben, og når du scorer, spiller din jubelscene.
 - Modstanderne har opfundne navne. Rigtige klubber, ligaer og logoer er varemærker, så spillet bruger kun fiktive.
 
 ## Opsætning (første gang)
@@ -89,3 +90,25 @@ Assets/_Game/
   Scripts/Editor/     Menuen "SoccerGame" i Unity
   Resources/Localization/strings.csv   Alle tekster (key, da, en, ...)
 ```
+
+## Karriere-intro: lav din spiller
+
+Spillet starter med en intro, hvor man laver sin egen spiller, som man følger gennem karrieren. Det sker trin for trin på banen i stadionet:
+
+1. **Velkommen**
+2. **Navn** (tastaturet kommer frem på tablet/telefon)
+3. **Position**: angriber, midtbane, forsvar eller målmand, med en kort forklaring
+4. **Udseende**: hudfarve, frisure, hårfarve og højde
+5. **Trøje**: trøjefarve, anden farve, mønster (striber, tværstriber, to farver, skråstribe, brystbånd), nummer på ryggen, shorts og strømper
+6. **Jubelscene**: knæglid, flyveren, baglæns salto, Siuuu-hoppet, sejrsdans eller hjerte og peg op. Tryk på en for at se den, og publikum jubler med
+7. **Klar til karrieren!** Her gemmes spilleren
+
+Spilleren opdateres, mens man vælger. Swipe hen over ham for at dreje ham rundt. Spilleren gemmes på enheden (PlayerPrefs), så man kan rette ham næste gang.
+
+**Prøv den i Unity:** menuen **SoccerGame > 4. Opret spiller-intro-scene**, og tryk **Play**. Scenen lægges først i build-listen, så den er det første, man ser på tabletten. Menuen **SoccerGame > Slet gemt spiller (test)** starter forfra med en ny spiller.
+
+Koden ligger i `Assets/_Game/Scripts/Career/`:
+- `PlayerProfile`: spillerens valg, gemmes og hentes
+- `PlayerFigure`: bygger spilleren af simple figurer ud fra en profil (kan genbruges til alle spillere i kampene)
+- `Celebrations`: jubelscenerne, fx `Celebrations.Play(figur, profil.celebration, () => ...)` efter et mål
+- `PlayerCreator`: selve introen og dens knapper

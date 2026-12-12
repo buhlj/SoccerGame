@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using SoccerGame.Career;
 using SoccerGame.Core;
 using SoccerGame.Gameplay;
 using SoccerGame.UI;
@@ -33,8 +34,6 @@ namespace SoccerGame.Match
 
         // Kun opfundne klubnavne: rigtige klubber, ligaer og logoer er varemærker.
         static readonly string[] OpponentNames = { "Bølgeby BK", "Granholm IF", "Ravnsø United", "Stjerneby FC", "Lyngdal Lynene", "Fyrtårnets BK" };
-        static readonly Color MateColor = new Color(0.85f, 0.17f, 0.15f);
-        static readonly Color OpponentColor = new Color(0.15f, 0.32f, 0.85f);
         static readonly Color GoodColor = new Color(0.4f, 1f, 0.4f);
         static readonly Color BadColor = new Color(1f, 0.55f, 0.35f);
         const string PositionPref = "career_position";
@@ -86,9 +85,7 @@ namespace SoccerGame.Match
                 ShotTuning = shotTuning,
                 AttackTuning = attackTuning,
             };
-            // Mates[0] er dig selv. Holdene har nok figurer til alle højdepunkter.
-            for (int i = 0; i < 4; i++) world.Mates.Add(PitchBuilder.MakeFigure(i == 0 ? "Me" : "Mate" + i, root, MateColor));
-            for (int i = 0; i < 5; i++) world.Opponents.Add(PitchBuilder.MakeFigure("Opponent" + i, root, OpponentColor));
+            BuildPlayers(root);
 
             var ball = world.Ball;
             ball.KeeperCheck = p => world.Keeper.CanReach(p);
@@ -106,6 +103,72 @@ namespace SoccerGame.Match
             Loc.LanguageChanged += OnLanguageChanged;
 
             ShowPicker();
+        }
+
+        // ---------- Spillerfigurer ----------
+
+        /// <summary>
+        /// Mates[0] er dig selv, bygget ud fra den spiller, du lavede i introen. Medspillerne får dit holds trøje,
+        /// modstanderne en anden trøje, og alle får tilfældigt udseende, så ingen ligner hinanden.
+        /// </summary>
+        void BuildPlayers(Transform root)
+        {
+            var me = PlayerProfile.HasProfile ? PlayerProfile.Load() : new PlayerProfile { name = "Dig" };
+            var rng = new System.Random();
+            var opponentKit = OpponentKit(me, rng);
+
+            world.Mates.Add(Figure("Me", root, me));
+            for (int i = 1; i < 4; i++)
+                world.Mates.Add(Figure("Mate" + i, root, RandomPlayer(rng, me, rng.Next(2, 24))));
+            for (int i = 0; i < 5; i++)
+                world.Opponents.Add(Figure("Opponent" + i, root, RandomPlayer(rng, opponentKit, rng.Next(2, 24))));
+        }
+
+        static Transform Figure(string name, Transform root, PlayerProfile p)
+        {
+            var fig = PlayerFigure.Build(root, p);
+            fig.name = name;
+            fig.gameObject.SetActive(false);
+            return fig.transform;
+        }
+
+        /// <summary>En tilfældig spiller i samme trøje som 'kit'.</summary>
+        static PlayerProfile RandomPlayer(System.Random rng, PlayerProfile kit, int number)
+        {
+            return new PlayerProfile
+            {
+                skinTone = rng.Next(PlayerProfile.SkinTones.Length),
+                hairStyle = rng.Next(PlayerProfile.HairStyleKeys.Length),
+                // De "sjove" hårfarver (blå, grøn) er kun til din egen spiller.
+                hairColor = rng.Next(PlayerProfile.HairColors.Length - 2),
+                height = rng.Next(PlayerProfile.HeightCount),
+                shirtPrimary = kit.shirtPrimary,
+                shirtSecondary = kit.shirtSecondary,
+                shirtPattern = kit.shirtPattern,
+                shortsColor = kit.shortsColor,
+                socksColor = kit.socksColor,
+                shirtNumber = number,
+            };
+        }
+
+        /// <summary>Modstandernes trøje: en anden hovedfarve end din, så man kan kende holdene fra hinanden.</summary>
+        static PlayerProfile OpponentKit(PlayerProfile me, System.Random rng)
+        {
+            int n = PlayerProfile.KitColors.Length;
+            int primary;
+            do primary = rng.Next(n);
+            while (primary == me.shirtPrimary || primary == me.shirtSecondary);
+            int secondary;
+            do secondary = rng.Next(n);
+            while (secondary == primary);
+            return new PlayerProfile
+            {
+                shirtPrimary = primary,
+                shirtSecondary = secondary,
+                shirtPattern = rng.Next(PlayerProfile.PatternKeys.Length),
+                shortsColor = rng.Next(2) == 0 ? primary : secondary,
+                socksColor = primary,
+            };
         }
 
         void OnDestroy()
@@ -193,8 +256,11 @@ namespace SoccerGame.Match
             NextHighlight();
         }
 
+        PlayerFigure MeFigure => world.Mates.Count > 0 ? world.Mates[0].GetComponent<PlayerFigure>() : null;
+
         void NextHighlight()
         {
+            Celebrations.Stop(MeFigure);
             Time.timeScale = 1f;
             hud.HideResult();
             index++;
@@ -284,6 +350,12 @@ namespace SoccerGame.Match
                 default: fails++; color = BadColor; break;
             }
 
+            if (o.OurGoal && MeFigure != null)
+            {
+                // Din jubelscene fra introen.
+                Celebrations.Play(MeFigure, MeFigure.Profile.celebration);
+            }
+
             if (o.Result == HighlightResult.Success)
             {
                 world.Crowd.Cheer();
@@ -346,7 +418,9 @@ namespace SoccerGame.Match
 
                 case State.Result:
                     current?.Tick(Time.deltaTime); // lad bolden og spillerne bevæge sig færdig
-                    if (stateTime > 2.2f) NextHighlight();
+                    // Vent til jubelscenen er færdig (højst 7 sekunder).
+                    bool celebrating = Celebrations.IsPlaying(MeFigure);
+                    if ((stateTime > 2.2f && !celebrating) || stateTime > 7f) NextHighlight();
                     break;
 
                 case State.Picking:
