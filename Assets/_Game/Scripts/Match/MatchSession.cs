@@ -123,10 +123,22 @@ namespace SoccerGame.Match
             var opponentKit = OpponentKit(me, rng);
 
             world.Mates.Add(Figure("Me", root, me));
+            // Ingen trøjenumre går igen på samme hold (og nr. 1 er målmandens).
+            var ourNumbers = new HashSet<int> { 1, me.shirtNumber };
+            var theirNumbers = new HashSet<int> { 1 };
             for (int i = 1; i < 4; i++)
-                world.Mates.Add(Figure("Mate" + i, root, RandomPlayer(rng, me, rng.Next(2, 24))));
+                world.Mates.Add(Figure("Mate" + i, root, RandomPlayer(rng, me, UniqueNumber(rng, ourNumbers))));
             for (int i = 0; i < 5; i++)
-                world.Opponents.Add(Figure("Opponent" + i, root, RandomPlayer(rng, opponentKit, rng.Next(2, 24))));
+                world.Opponents.Add(Figure("Opponent" + i, root, RandomPlayer(rng, opponentKit, UniqueNumber(rng, theirNumbers))));
+        }
+
+        static int UniqueNumber(System.Random rng, HashSet<int> used)
+        {
+            int n;
+            do n = rng.Next(2, 30);
+            while (used.Contains(n));
+            used.Add(n);
+            return n;
         }
 
         static Transform Figure(string name, Transform root, PlayerProfile p)
