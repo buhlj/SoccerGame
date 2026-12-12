@@ -14,3 +14,67 @@ result_conceded,Mål imod,Goal conceded
 result_shot_wide,Skuddet gik forbi,The shot went wide
 score_shoot,"Mål: {0} af {1} skud","Goals: {0} of {1} shots"
 score_save,"Redninger: {0} af {1} skud","Saves: {0} of {1} shots"
+pc_step,"Trin {0} af {1}","Step {0} of {1}"
+pc_btn_start,Kom i gang,Let's go
+pc_btn_next,Næste,Next
+pc_btn_back,Tilbage,Back
+pc_btn_save,Gem spilleren,Save player
+pc_rotate_hint,Swipe hen over spilleren for at dreje ham rundt.,Swipe across the player to turn him around.
+pc_title_welcome,Velkommen til din fodboldkarriere!,Welcome to your football career!
+pc_welcome_body,"Nu skal du lave din helt egen fodboldspiller. Du følger ham hele vejen fra de første kampe til de store stadioner!","Now you get to create your very own football player. You will follow him all the way from his first matches to the biggest stadiums!"
+pc_welcome_back,"Du har allerede en spiller: {0}. Du kan ændre ham her.","You already have a player: {0}. You can change him here."
+pc_title_name,Hvad hedder din spiller?,What is your player called?
+pc_name_placeholder,Skriv navnet her,Type the name here
+pc_name_hint,Tryk på feltet for at skrive navnet.,Tap the box to type the name.
+pc_name_missing,Din spiller skal have et navn først.,Your player needs a name first.
+pc_title_position,Hvor på banen spiller han?,Where on the pitch does he play?
+pos_forward,Angriber,Forward
+pos_midfielder,Midtbane,Midfielder
+pos_defender,Forsvar,Defender
+pos_goalkeeper,Målmand,Goalkeeper
+pos_forward_desc,"Angriberen scorer målene! Han løber mod modstandernes mål og skyder.","The forward scores the goals! He runs at the other team's goal and shoots."
+pos_midfielder_desc,"Midtbanespilleren løber både frem og tilbage og spiller bolden videre til de andre.","The midfielder runs up and down the pitch and passes the ball to his teammates."
+pos_defender_desc,"Forsvarsspilleren stopper modstanderne og passer på sit eget mål.","The defender stops the other team and guards his own goal."
+pos_goalkeeper_desc,"Målmanden står i mål og redder skuddene. Han må tage bolden med hænderne.","The goalkeeper stands in goal and saves the shots. He is allowed to use his hands."
+pc_title_looks,Hvordan ser han ud?,What does he look like?
+pc_skin,Hudfarve,Skin
+pc_hair_style,Frisure,Hairstyle
+pc_hair_color,Hårfarve,Hair colour
+pc_height,Højde,Height
+height_small,Lille,Short
+height_medium,Mellem,Medium
+height_tall,Høj,Tall
+hair_short,Kort,Short
+hair_spiky,Pigget,Spiky
+hair_curly,Krøllet,Curly
+hair_long,Langt,Long
+hair_mohawk,Hanekam,Mohawk
+hair_bun,Knold,Bun
+hair_bald,Skaldet,Bald
+pc_title_kit,Vælg din trøje,Choose your kit
+pc_shirt_color,Trøje,Shirt
+pc_shirt_color2,Anden farve,Second colour
+pc_pattern,Mønster,Pattern
+pc_number,Nummer,Number
+pc_shorts,Shorts,Shorts
+pc_socks,Strømper,Socks
+pattern_plain,Ensfarvet,Plain
+pattern_stripes,Striber,Stripes
+pattern_hoops,Tværstriber,Hoops
+pattern_halves,To farver,Halves
+pattern_sash,Skråstribe,Sash
+pattern_band,Brystbånd,Chest band
+pc_title_celebration,Hvordan jubler han over et mål?,How does he celebrate a goal?
+pc_replay,Se den igen,Watch it again
+cel_knee_slide,Knæglid,Knee slide
+cel_airplane,Flyveren,The aeroplane
+cel_backflip,Baglæns salto,Backflip
+cel_siuu,Siuuu-hoppet,The Siuuu jump
+cel_dance,Sejrsdans,Victory dance
+cel_sky,Hjerte og peg op,Heart and point up
+pc_title_summary,Klar til karrieren!,Ready for your career!
+pc_summary_position,Position: {0},Position: {0}
+pc_summary_number,Nummer: {0},Number: {0}
+pc_summary_celebration,Jubel: {0},Celebration: {0}
+pc_summary_body,Tryk på Gem spilleren. Du kan altid gå tilbage og ændre noget.,Tap Save player. You can always go back and change something.
+pc_saved,Gemt! Nu kan karrieren begynde.,Saved! Now your career can begin.
