@@ -23,6 +23,11 @@ namespace SoccerGame.Match
         [SerializeField] AttackTuning attackTuning = new AttackTuning();
         [Tooltip("0 = ungdomsklub, 0,5 = tallene ovenfor uændret, 1 = landsholdet. Karrieren sætter den senere.")]
         [SerializeField, Range(0f, 1f)] float difficulty = 0.5f;
+        [Tooltip("Navnet på det hold, du spiller for. Karrieren sætter det senere. Kun opfundne navne.")]
+        [SerializeField] string teamName = "Sølvhøj IF";
+
+        /// <summary>Det hold, du spiller for (vises på resultattavlen). Bruges af karrieren.</summary>
+        public string TeamName { get => teamName; set => teamName = string.IsNullOrEmpty(value) ? teamName : value; }
         [Tooltip("Din spillers evner. Karrieren hæver dem senere.")]
         [SerializeField] PlayerSkills skills = new PlayerSkills();
 
@@ -302,7 +307,7 @@ namespace SoccerGame.Match
         string OffscreenText(HighlightSpec spec)
         {
             if (spec.OffscreenOurGoals > 0 && spec.OffscreenTheirGoals > 0) return Loc.Format("off_both", opponent);
-            if (spec.OffscreenOurGoals > 0) return Loc.Get("off_ours");
+            if (spec.OffscreenOurGoals > 0) return Loc.Format("off_ours", teamName);
             if (spec.OffscreenTheirGoals > 0) return Loc.Format("off_theirs", opponent);
             return "";
         }
@@ -443,7 +448,7 @@ namespace SoccerGame.Match
         {
             hud.SetLanguageButton(Loc.GetIn(Loc.PeekNextLanguage(), "language_name"));
             bool inMatch = state != State.Picking && plan != null;
-            hud.SetScore(inMatch ? Loc.Get("team_us") + "  " + ours + " - " + theirs + "  " + opponent : Loc.Get("match_title"));
+            hud.SetScore(inMatch ? teamName + "  " + ours + " - " + theirs + "  " + opponent : Loc.Get("match_title"));
             if (state == State.Playing && current != null) hud.SetHint(Loc.Get(current.HintKey));
         }
     }

@@ -45,7 +45,7 @@ intro_attack,"Du har bolden lige uden for feltet. Spil dig fri, og skyd!","You h
 intro_buildup,"Du har bolden på midtbanen. Find dine medspillere, og spil jer frem mod målet.","You have the ball in midfield. Find your teammates and work it toward goal."
 intro_save,"En angriber er brudt igennem og løber mod dit mål. Red skuddet!","A striker has broken through and is running at your goal. Save the shot!"
 intro_tackle,"En angriber kommer med fart mod dit felt. Stop ham!","A striker is charging at your box. Stop him!"
-off_ours,Imens har dit hold scoret!,Meanwhile your team has scored!
+off_ours,Imens har {0} scoret!,Meanwhile {0} have scored!
 off_theirs,Imens har {0} scoret.,Meanwhile {0} have scored.
 off_both,Imens har begge hold scoret.,Meanwhile both teams have scored.
 sit_behind,I er bagud!,You are behind!
