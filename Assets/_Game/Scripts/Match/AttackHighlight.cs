@@ -243,6 +243,8 @@ namespace SoccerGame.Match
         {
             Vector3 dir = Flat(target - ballPos);
             if (dir.sqrMagnitude < 0.01f) return;
+            // Dine egne afleveringer rammer lidt skævt. Hvor meget afhænger af din afleveringsevne.
+            if (kicker == me) dir = Quaternion.Euler(0f, Random.Range(-T.passErrorDegrees, T.passErrorDegrees), 0f) * dir;
             // Hård nok til at nå frem, selvom den bremser på vejen.
             float needed = Mathf.Sqrt(2f * T.rollFriction * dir.magnitude) + 1f;
             ballVel = dir.normalized * Mathf.Max(speed, Mathf.Min(needed, T.maxPassSpeed));

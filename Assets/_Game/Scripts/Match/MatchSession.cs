@@ -22,6 +22,11 @@ namespace SoccerGame.Match
         [SerializeField] AttackTuning attackTuning = new AttackTuning();
         [Tooltip("0 = ungdomsklub, 0,5 = tallene ovenfor uændret, 1 = landsholdet. Karrieren sætter den senere.")]
         [SerializeField, Range(0f, 1f)] float difficulty = 0.5f;
+        [Tooltip("Din spillers evner. Karrieren hæver dem senere.")]
+        [SerializeField] PlayerSkills skills = new PlayerSkills();
+
+        /// <summary>Din spillers evner, som bruges fra næste kamp. Bruges af karrieren.</summary>
+        public PlayerSkills Skills { get => skills; set => skills = value ?? new PlayerSkills(); }
 
         /// <summary>Sæt sværhedsgraden (0-1) før næste kamp. Bruges af karrieren.</summary>
         public float Difficulty { get => difficulty; set => difficulty = Mathf.Clamp01(value); }
@@ -180,6 +185,9 @@ namespace SoccerGame.Match
             // Sværhedsgraden lægges oven på tallene fra Inspector ved hver kamps start.
             world.ShotTuning = MatchDifficulty.Apply(shotTuning, difficulty);
             world.AttackTuning = MatchDifficulty.Apply(attackTuning, difficulty);
+            // Og dine egne evner oven på det: bedre skud, afleveringer, fart og redninger.
+            skills.ApplyTo(world.ShotTuning);
+            skills.ApplyTo(world.AttackTuning);
             index = -1;
             ours = theirs = successes = neutrals = fails = 0;
             NextHighlight();

@@ -35,6 +35,8 @@ namespace SoccerGame.Match
         [Header("Bold")]
         public float minPassSpeed = 11f;
         public float maxPassSpeed = 21f;
+        [Tooltip("Hvor mange grader dine afleveringer kan ramme skævt (bliver mindre, når evnen 'passing' stiger).")]
+        public float passErrorDegrees = 4f;
         [Tooltip("Hvor hurtigt en rullende bold bremser (m/s²).")]
         public float rollFriction = 5f;
         [Tooltip("Længste afstand til mål (meter), hvor et swipe mod målet bliver til et skud.")]
