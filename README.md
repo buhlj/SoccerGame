@@ -112,3 +112,23 @@ Koden ligger i `Assets/_Game/Scripts/Career/`:
 - `PlayerFigure`: bygger spilleren af simple figurer ud fra en profil (kan genbruges til alle spillere i kampene)
 - `Celebrations`: jubelscenerne, fx `Celebrations.Play(figur, profil.celebration, () => ...)` efter et mål
 - `PlayerCreator`: selve introen og dens knapper
+
+## Grene og automatisk build
+
+| Gren | Hvad sker der ved push |
+| --- | --- |
+| `main` | Tests, Android-build og en release med `.apk`-filen |
+| `development` | Tests, Android-build og en testversion (pre-release) |
+| `test` | Kun tests |
+| `feature/...` | Ingenting. Nye ting bygges i deres egen feature-gren og flettes ind i `test` |
+
+Opsætningen ligger i `.github/workflows/build.yml` og bruger [GameCI](https://game.ci). Unity Personal er nok.
+
+**Før det virker (én gang):**
+1. Unitys projektfiler skal på GitHub: mapperne `Packages` og `ProjectSettings` (se trin 3 ovenfor, men send dem til `main`).
+2. Læg tre hemmelige nøgler ind under **Settings > Secrets and variables > Actions > New repository secret**:
+   - `UNITY_LICENSE`: hele indholdet af licensfilen `Unity_lic.ulf`. På Windows ligger den i `C:\ProgramData\Unity\Unity_lic.ulf`, når du er logget ind i Unity Hub med Personal-licensen.
+   - `UNITY_EMAIL` og `UNITY_PASSWORD`: dit Unity-login.
+
+Den færdige `.apk` findes under **Releases** på GitHub og kan installeres direkte på tabletten. Første build tager typisk 20-30 minutter, senere builds er hurtigere.
+

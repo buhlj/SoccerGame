@@ -1,0 +1,108 @@
+# Automatisk test og Android-build med GameCI.
+#   test        -> kun tests
+#   development -> tests + build + pre-release (testversion)
+#   main        -> tests + build + release
+# Kræver hemmelige nøgler på GitHub (Settings > Secrets and variables > Actions):
+#   UNITY_LICENSE  (indholdet af din Unity-licensfil, Unity_lic.ulf)
+#   UNITY_EMAIL, UNITY_PASSWORD  (dit Unity-login)
+name: Test og build
+
+on:
+  push:
+    branches: [main, development, test]
+  pull_request:
+    branches: [main, development, test]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+  checks: write
+
+env:
+  UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+  UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
+  UNITY_PASSWORD: ${{ secrets.UNITY_PASSWORD }}
+
+jobs:
+  check:
+    name: Tjek opsætning
+    runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.c.outputs.ready }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        run: |
+          if [ ! -f ProjectSettings/ProjectVersion.txt ] || [ ! -f Packages/manifest.json ]; then
+            echo "::warning::Unitys projektfiler (ProjectSettings og Packages) er ikke på GitHub endnu. Se README, trin 3."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          elif [ -z "$UNITY_LICENSE" ]; then
+            echo "::warning::Den hemmelige nøgle UNITY_LICENSE mangler. Se README, afsnittet om automatisk build."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  test:
+    name: Tests
+    needs: check
+    if: needs.check.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-test-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: Library-test-
+      - uses: game-ci/unity-test-runner@v4
+        with:
+          testMode: all
+          githubToken: ${{ secrets.GITHUB_TOKEN }}
+
+  build:
+    name: Android-build
+    needs: [check, test]
+    if: needs.check.outputs.ready == 'true' && github.event_name != 'pull_request' && (github.ref_name == 'main' || github.ref_name == 'development')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Frigør diskplads
+        uses: jlumbroso/free-disk-space@v1.3.1
+        with:
+          tool-cache: false
+          android: false
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-Android-${{ hashFiles('Assets/**', 'Packages/**', 'ProjectSettings/**') }}
+          restore-keys: Library-Android-
+      - uses: game-ci/unity-builder@v4
+        with:
+          targetPlatform: Android
+          buildName: SoccerGame
+          versioning: Semantic
+      - name: Navngiv APK
+        run: |
+          apk=$(find build/Android -name '*.apk' | head -1)
+          cp "$apk" "SoccerGame-${GITHUB_REF_NAME}-${GITHUB_RUN_NUMBER}.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SoccerGame-${{ github.ref_name }}-${{ github.run_number }}
+          path: SoccerGame-*.apk
+      - name: Release (main) eller testversion (development)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name == 'main' && format('v0.{0}', github.run_number) || format('dev-{0}', github.run_number) }}
+          name: ${{ github.ref_name == 'main' && format('SoccerGame v0.{0}', github.run_number) || format('SoccerGame testversion {0}', github.run_number) }}
+          prerelease: ${{ github.ref_name != 'main' }}
+          target_commitish: ${{ github.sha }}
+          files: SoccerGame-*.apk
