@@ -41,5 +41,7 @@ namespace SoccerGame.Gameplay
         public float aiShotMaxSpeed = 23f;
         [Range(0f, 1f)] public float aiShotMissChance = 0.12f;
         public float aiRunUpTime = 1.1f;
+
+        public ShotTuning Clone() => (ShotTuning)MemberwiseClone();
     }
 }

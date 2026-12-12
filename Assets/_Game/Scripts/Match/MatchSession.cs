@@ -20,6 +20,11 @@ namespace SoccerGame.Match
 
         [SerializeField] ShotTuning shotTuning = new ShotTuning();
         [SerializeField] AttackTuning attackTuning = new AttackTuning();
+        [Tooltip("0 = ungdomsklub, 0,5 = tallene ovenfor uændret, 1 = landsholdet. Karrieren sætter den senere.")]
+        [SerializeField, Range(0f, 1f)] float difficulty = 0.5f;
+
+        /// <summary>Sæt sværhedsgraden (0-1) før næste kamp. Bruges af karrieren.</summary>
+        public float Difficulty { get => difficulty; set => difficulty = Mathf.Clamp01(value); }
 
         // Kun opfundne klubnavne: rigtige klubber, ligaer og logoer er varemærker.
         static readonly string[] OpponentNames = { "Bølgeby BK", "Granholm IF", "Ravnsø United", "Stjerneby FC", "Lyngdal Lynene", "Fyrtårnets BK" };
@@ -172,6 +177,9 @@ namespace SoccerGame.Match
         {
             plan = MatchPlan.Create(position, UnityEngine.Random.Range(0, int.MaxValue));
             opponent = OpponentNames[UnityEngine.Random.Range(0, OpponentNames.Length)];
+            // Sværhedsgraden lægges oven på tallene fra Inspector ved hver kamps start.
+            world.ShotTuning = MatchDifficulty.Apply(shotTuning, difficulty);
+            world.AttackTuning = MatchDifficulty.Apply(attackTuning, difficulty);
             index = -1;
             ours = theirs = successes = neutrals = fails = 0;
             NextHighlight();

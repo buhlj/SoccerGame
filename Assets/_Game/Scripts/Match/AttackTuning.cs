@@ -45,5 +45,7 @@ namespace SoccerGame.Match
         [Header("Tid")]
         [Tooltip("Sekunder, man har til at skabe en chance.")]
         public float timeLimit = 20f;
+
+        public AttackTuning Clone() => (AttackTuning)MemberwiseClone();
     }
 }
